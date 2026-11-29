@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luqman Habib | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASIC SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #070b13;
+    --card: #101827;
+    --cyan: #00e5ff;
+    --blue: #3978ff;
+    --white: #f4f7ff;
+    --gray: #9ba9bd;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND GRID */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: var(--blue);
+    filter: blur(170px);
+    opacity: .15;
+    top: 20%;
+    right: -150px;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7,11,19,.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Orbitron',sans-serif;
+    font-size: 22px;
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: var(--cyan);
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 10% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,.35);
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: clamp(38px,6vw,75px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 25px rgba(0,229,255,.3);
+}
+
+.hero h2 {
+    font-size: 19px;
+    color: var(--gray);
+    font-weight: 400;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--cyan);
+    color: #07111a;
+}
+
+.secondary {
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0,229,255,.25);
+}
+
+/* PROFILE PHOTO */
+
+.profile-box {
+    width: 320px;
+    min-width: 280px;
+    padding: 20px;
+    border: 1px solid rgba(0,229,255,.4);
+    border-radius: 20px;
+    background: linear-gradient(145deg,#12263c,#0a101b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 60px rgba(0,229,255,.12);
+    transition: .4s;
+}
+
+.profile-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(0,229,255,.25);
+}
+
+.profile-box img {
+    width: 260px;
+    height: 290px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 12px;
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 25px rgba(0,229,255,.25);
+}
+
+.profile-box h3 {
+    font-family: 'Orbitron',sans-serif;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    font-size: 16px;
+}
+
+.profile-box p {
+    color: var(--cyan);
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 100px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: clamp(25px,4vw,38px);
+}
+
+.section-title span {
+    color: var(--cyan);
+}
+
+.section-title p {
+    color: var(--gray);
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+    padding: 40px;
+    line-height: 2;
+    color: var(--gray);
+    transition: .3s;
+}
+
+.about-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+}
+
+.about-card strong {
+    color: var(--cyan);
+}
+
+/* EDUCATION */
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    border-left: 2px solid var(--cyan);
+    padding-left: 35px;
+}
+
+.timeline-card {
+    background: var(--card);
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,.07);
+    position: relative;
+    transition: .3s;
+}
+
+.timeline-card:hover {
+    border-color: var(--cyan);
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    left: -43px;
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.timeline-card h3 {
+    color: var(--cyan);
+    margin: 12px 0;
+}
+
+.timeline-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.year {
+    color: #7b8ba2;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.marks {
+    display: inline-block;
+    color: var(--cyan);
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.achievement {
+    background: linear-gradient(120deg,#10243a,#111c31);
+    border: 1px solid rgba(0,229,255,.3);
+    border-radius: 15px;
+    text-align: center;
+    padding: 40px 20px;
+    transition: .3s;
+}
+
+.achievement:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px rgba(0,229,255,.12);
+}
+
+.achievement h3 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: clamp(27px,4vw,42px);
+    color: var(--cyan);
+}
+
+.achievement p {
+    color: var(--gray);
+    margin-top: 12px;
+}
+
+/* INTERESTS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.interest-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 30px 20px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.interest-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan);
+}
+
+.interest-card .icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.interest-card h3 {
+    color: var(--cyan);
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.interest-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PROJECTS */
+
+.project-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: .3s;
+}
+
+.project-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-7px);
+}
+
+.project-card h3 {
+    color: var(--cyan);
+    margin: 15px 0;
+}
+
+.project-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.status {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 10px;
+    border: 1px solid rgba(0,229,255,.4);
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: var(--card);
+    border: 1px solid rgba(0,229,255,.25);
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.contact-box h3 {
+    color: var(--cyan);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.contact-links a {
+    color: var(--cyan);
+    text-decoration: none;
+    padding: 13px 20px;
+    border: 1px solid rgba(0,229,255,.3);
+    border-radius: 7px;
+    width: min(100%,380px);
+    overflow-wrap: anywhere;
+    transition: .3s;
+}
+
+.contact-links a:hover {
+    background: rgba(0,229,255,.1);
+    box-shadow: 0 0 15px rgba(0,229,255,.15);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 10%;
+    text-align: center;
+    color: var(--gray);
+    border-top: 1px solid rgba(255,255,255,.08);
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #101827;
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 140px;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .profile-box {
+        width: 320px;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .profile-box {
+        width: 100%;
+        max-width: 300px;
+        min-width: 0;
+    }
+
+    .profile-box img {
+        width: 100%;
+        height: 290px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">LH.</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#education" onclick="closeMenu()">Education</a></li>
+        <li><a href="#interests" onclick="closeMenu()">Interests</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- HOME SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            WELCOME TO MY DIGITAL WORLD
+        </div>
+
+        <h1>
+            LUQMAN <span>HABIB.</span>
+        </h1>
+
+        <h2>
+            BS Computer Science Student | Future Tech Innovator
+        </h2>
+
+        <p>
+            Exploring the world of technology, one line of code
+            at a time. I am a Computer Science student at Air
+            University, driven by curiosity, creativity and a
+            desire to build something meaningful.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#about" class="btn primary">
+                EXPLORE MY WORLD ↗
+            </a>
+
+            <a href="#projects" class="btn secondary">
+                MY PROJECTS
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- YOUR ORIGINAL PROFILE PHOTO -->
+
+    <div class="profile-box">
+
+        <img src="profile.jpeg"
+             alt="Luqman Habib Profile Picture">
+
+        <h3>LUQMAN HABIB</h3>
+
+        <p>BUILDING THE FUTURE</p>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>ABOUT <span>ME</span></h2>
+        <p>A little introduction about who I am.</p>
+    </div>
+
+    <div class="about-card">
+
+        <p>
+            Hello! I am <strong>Luqman Habib</strong>, a
+            first-semester Bachelor of Science in Computer
+            Science student at <strong>Air University</strong>.
+
+            My academic journey started at Cantt Public High
+            School & Girls College, where I completed my
+            Matriculation.
+
+            Later, I completed my Intermediate in Computer
+            Science (ICS) from Army Public College, Jhelum.
+
+            I have a strong interest in computing, programming,
+            problem-solving and discovering how digital systems
+            work.
+
+            I believe that every expert starts as a beginner.
+            My goal is to continuously learn, improve my skills
+            and turn creative ideas into useful digital solutions.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION SECTION -->
+
+<section id="education">
+
+    <div class="section-title">
+        <h2>MY <span>EDUCATION</span></h2>
+        <p>The journey that brought me here.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-card">
+
+            <div class="year">MATRICULATION</div>
+
+            <h3>Cantt Public High School & Girls College</h3>
+
+            <p>
+                Successfully completed my Matriculation
+                and achieved 896 marks out of 1100.
+            </p>
+
+            <span class="marks">
+                896 / 1100 Marks
+            </span>
+
+        </div>
+
+        <div class="timeline-card">
+
+            <div class="year">INTERMEDIATE</div>
+
+            <h3>Army Public College, Jhelum</h3>
+
+            <p>
+                Completed Intermediate in Computer Science
+                (ICS), developing a deeper interest in
+                computing and technology.
+            </p>
+
+            <span class="marks">
+                797 / 1100 Marks
+            </span>
+
+        </div>
+
+        <div class="timeline-card">
+
+            <div class="year">CURRENTLY STUDYING</div>
+
+            <h3>Air University</h3>
+
+            <p>
+                Currently pursuing BS Computer Science,
+                First Semester.
+
+                Learning the foundations of computing
+                and exploring new technological possibilities.
+            </p>
+
+            <span class="marks">
+                BSCS - Semester 01
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACADEMIC ACHIEVEMENTS -->
+
+<section>
+
+    <div class="section-title">
+        <h2>ACADEMIC <span>HIGHLIGHTS</span></h2>
+        <p>My educational milestones.</p>
+    </div>
+
+    <div class="achievement-grid">
+
+        <div class="achievement">
+            <h3>896 / 1100</h3>
+            <p>Matriculation Results</p>
+        </div>
+
+        <div class="achievement">
+            <h3>797 / 1100</h3>
+            <p>Intermediate ICS Results</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests">
+
+    <div class="section-title">
+        <h2>MY <span>INTERESTS</span></h2>
+        <p>Fields that inspire me to learn and grow.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="interest-card">
+            <div class="icon">💻</div>
+            <h3>Programming</h3>
+            <p>
+                Exploring programming concepts and learning
+                how to create useful applications.
+            </p>
+        </div>
+
+        <div class="interest-card">
+            <div class="icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>
+                Interested in designing modern,
+                interactive and responsive websites.
+            </p>
+        </div>
+
+        <div class="interest-card">
+            <div class="icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+                Curious about intelligent systems
+                and the future of AI technology.
+            </p>
+        </div>
+
+        <div class="interest-card">
+            <div class="icon">🧠</div>
+            <h3>Problem Solving</h3>
+            <p>
+                Developing logical thinking and
+                finding solutions to challenges.
+            </p>
+        </div>
+
+        <div class="interest-card">
+            <div class="icon">🔐</div>
+            <h3>Cybersecurity</h3>
+            <p>
+                Interested in understanding digital
+                security and protecting information.
+            </p>
+        </div>
+
+        <div class="interest-card">
+            <div class="icon">🚀</div>
+            <h3>Innovation</h3>
+            <p>
+                Exploring creative ideas that can
+                become meaningful digital projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="section-title">
+        <h2>MY <span>PROJECTS</span></h2>
+        <p>My journey of learning through practical work.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="project-card">
+
+            <span class="status">IN PROGRESS</span>
+
+            <h3>Personal Portfolio</h3>
+
+            <p>
+                A personal website designed to introduce
+                my educational background, interests
+                and journey in Computer Science.
+            </p>
+
+        </div>
+
+        <div class="project-card">
+
+            <span class="status">LEARNING PHASE</span>
+
+            <h3>Programming Projects</h3>
+
+            <p>
+                Exploring programming through university
+                exercises and small practical coding tasks.
+            </p>
+
+        </div>
+
+        <div class="project-card">
+
+            <span class="status">COMING SOON</span>
+
+            <h3>Future Innovations</h3>
+
+            <p>
+                Working towards building creative digital
+                solutions as I develop my technical knowledge.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+    <div class="section-title">
+
+        <h2>LET'S <span>CONNECT</span></h2>
+
+        <p>
+            Every great idea starts with a conversation.
+        </p>
+
+    </div>
+
+    <div class="contact-box">
+
+        <h3>Have an idea?</h3>
+
+        <p>
+            I am always interested in learning,
+            exploring new ideas and connecting
+            with people who love technology.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:2602953@students.au.edu.pk">
+                ✉ Email: 2602953@students.au.edu.pk
+            </a>
+
+            <a href="tel:+923335812332">
+                ☎ Phone: 03335812332
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        Designed & Developed by
+        <span>Luqman Habib</span>
+    </p>
+
+    <p>
+        © 2026 | Beyond The Code. All Rights Reserved.
+    </p>
+
+    <p>
+        Built with HTML, CSS & JavaScript
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+
+    document.getElementById("navLinks")
+    .classList.toggle("active");
+
+}
+
+function closeMenu() {
+
+    document.getElementById("navLinks")
+    .classList.remove("active");
+
+}
+
+</script>
+
+</body>
+</html>
